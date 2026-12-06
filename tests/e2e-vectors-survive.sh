@@ -54,7 +54,7 @@ print("" if v is None else v)' "$1"
 online() {
   local _
   for _ in $(seq 1 60); do
-    c "$BASE/api/ping" | grep -q '"online":true' && return 0
+    c "$BASE/api/ping" | grep '"online":true' >/dev/null && return 0
     sleep 5
   done
   return 1

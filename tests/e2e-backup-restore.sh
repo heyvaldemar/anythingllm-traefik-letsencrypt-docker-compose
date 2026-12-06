@@ -122,7 +122,7 @@ wait_healthy() {  # the application answers again after a restore, THROUGH TRAEF
   # The first local run of this test read that as an empty workspace list.
   local i
   for i in $(seq 1 60); do
-    curl -sk "$BASE/api/ping" | grep -q '"online":true' && return 0
+    curl -sk "$BASE/api/ping" | grep '"online":true' >/dev/null && return 0
     sleep 5
   done
   return 1
@@ -151,7 +151,7 @@ test_env_required() {
   local out
   out=$(env -i PATH="$PATH" HOME="$HOME" docker compose -f "$DOCKER_COMPOSE_FILE" config 2>&1 || true)
   mv .env.bak .env
-  echo "$out" | grep -qiE "set in \.env|required|is not set" && return 0
+  echo "$out" | grep -iE "set in \.env|required|is not set" >/dev/null && return 0
   fail "expected a required-variable error from docker compose config"
 }
 
